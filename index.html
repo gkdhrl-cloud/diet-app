@@ -473,7 +473,7 @@ function renderRecordsList() {
 
     return `<div class="card card-click" id="rec-${r.id}" onclick="toggleRecord('${r.id}')">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:15px;font-weight:600">${fmtDate(r.date)}</span>
+        <span style="font-size:15px;font-weight:600">${fmtDate(r.date)}${r.time ? `<span style="font-size:12px;font-weight:400;color:var(--text-muted);margin-left:6px">${r.time}</span>` : ''}</span>
         <div style="display:flex;gap:8px;align-items:center">
           ${r.weight ? `<span style="font-size:22px;font-weight:700;color:var(--accent)">${r.weight}<span style="font-size:12px;color:var(--accent-lt);margin-left:2px">kg</span></span>` : ''}
           <span class="arrow" style="font-size:12px;color:var(--text-muted);transition:transform .2s">▾</span>
@@ -560,14 +560,21 @@ function submitForm() {
     mins: r.querySelector('.e-mins').value.trim()
   })).filter(e => e.name);
 
+  // 수정일 때는 기존 시간 유지, 새 기록이면 현재 시간 자동 기록
+  const existingRec = editId ? records.find(r => r.id === editId) : null;
+  const now = new Date();
+  const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
   const rec = {
     date: $('f-date').value,
+    time: existingRec?.time || timeStr,
     weight: $('f-weight').value ? parseFloat($('f-weight').value) : null,
     meals, exercises,
     totalCal: meals.reduce((s, m) => s + (parseInt(m.cal) || 0), 0),
     totalMins: exercises.reduce((s, e) => s + (parseInt(e.mins) || 0), 0),
     memo: $('f-memo').value.trim(),
     id: editId || Date.now().toString(36),
+    updatedAt: timeStr,
   };
 
   let newRecords;
