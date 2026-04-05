@@ -453,7 +453,9 @@ function renderMiniChart() {
       <span style="font-size:14px;font-weight:600">📈 체중 추이</span>
       <span style="font-size:12px;color:var(--text-muted)">자세히 →</span>
     </div>
-    <canvas id="mini-chart" height="80"></canvas>
+    <div style="position:relative;height:80px">
+      <canvas id="mini-chart"></canvas>
+    </div>
   </div>`;
 
   const ctx = $('mini-chart').getContext('2d');
