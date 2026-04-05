@@ -461,13 +461,21 @@ function renderMiniChart() {
   grad.addColorStop(0, 'rgba(244,168,154,0.3)');
   grad.addColorStop(1, 'rgba(244,168,154,0)');
 
+  // 미니 차트도 Y축 최소 5kg 범위
+  const rawMin = Math.min(...data.map(d => d.weight));
+  const rawMax = Math.max(...data.map(d => d.weight));
+  const mid = (rawMin + rawMax) / 2;
+  const rng = Math.max(rawMax - rawMin + 2, 5);
+  const yMin = Math.floor(mid - rng / 2);
+  const yMax = Math.ceil(mid + rng / 2);
+
   new Chart(ctx, {
     type: 'line',
     data: {
       labels: data.map(r => r.date.slice(5)),
       datasets: [{ data: data.map(r => r.weight), borderColor: '#c2665a', borderWidth: 2, backgroundColor: grad, fill: true, tension: 0.3, pointRadius: 0 }]
     },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } } }
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false, min: yMin, max: yMax } } }
   });
 }
 
