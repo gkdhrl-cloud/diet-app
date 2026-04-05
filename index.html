@@ -641,7 +641,7 @@ function renderChart() {
   // 매번 chart-wrap 내용을 새로 그림 (기간 전환 시 캔버스 유실 방지)
   if (weightChart) { weightChart.destroy(); weightChart = null; }
   const wrap = $('view-chart').querySelector('.chart-wrap');
-  wrap.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px"><span id="chart-range" style="font-size:13px;color:var(--text-dim)"></span><span id="chart-diff" style="font-size:18px;font-weight:700"></span></div><canvas id="weight-chart" height="240"></canvas>`;
+  wrap.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px"><span id="chart-range" style="font-size:13px;color:var(--text-dim)"></span><span id="chart-diff" style="font-size:18px;font-weight:700"></span></div><div id="chart-container" style="width:100%;height:240px;overflow:hidden"><canvas id="weight-chart"></canvas></div>`;
 
   if (data.length < 2) {
     $('chart-range').textContent = periodNames[chartPeriod];
@@ -659,7 +659,11 @@ function renderChart() {
   $('chart-diff').textContent = `${diff > 0 ? '+' : ''}${diff} kg`;
   $('chart-diff').style.color = diff < 0 ? '#2d9a5a' : diff > 0 ? '#d44040' : 'var(--text-dim)';
 
-  const ctx = $('weight-chart').getContext('2d');
+  const canvas = $('weight-chart');
+  const container = $('chart-container');
+  canvas.width = container.clientWidth;
+  canvas.height = 240;
+  const ctx = canvas.getContext('2d');
   const grad = ctx.createLinearGradient(0, 0, 0, 240);
   grad.addColorStop(0, 'rgba(194,102,90,0.25)');
   grad.addColorStop(1, 'rgba(194,102,90,0.02)');
@@ -691,8 +695,7 @@ function renderChart() {
       }]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
+      responsive: false,
       plugins: { legend: { display: false }, tooltip: { backgroundColor: '#fff', titleColor: '#a07060', bodyColor: '#c2665a', borderColor: '#f0d5c4', borderWidth: 1, cornerRadius: 10, padding: 10, bodyFont: { weight: '700' } } },
       scales: {
         x: { ticks: { font: { size: 11 }, color: '#a07060', maxTicksLimit: chartPeriod === 'year' ? 12 : chartPeriod === 'month' ? 10 : 7 }, grid: { color: '#f5e6db' } },
