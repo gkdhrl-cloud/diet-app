@@ -224,7 +224,7 @@ async function ghRead(){
   if(res.status===404)return{data:[],sha:null};
   if(!res.ok)throw new Error('read fail');
   const j=await res.json();
-  return{data:JSON.parse(atob(j.content.replace(/\n/g,''))),sha:j.sha};
+  return{data:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))))),sha:j.sha};
 }
 async function ghWrite(data,oldSha){
   const body={message:`update ${new Date().toISOString().slice(0,10)}`,content:btoa(unescape(encodeURIComponent(JSON.stringify(data))))};
