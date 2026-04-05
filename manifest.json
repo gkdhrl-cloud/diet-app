@@ -1,0 +1,9 @@
+{
+  "name": "Diet Tracker",
+  "short_name": "Diet 🍑",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdf6f0",
+  "theme_color": "#fdf6f0",
+  "icons": []
+}
